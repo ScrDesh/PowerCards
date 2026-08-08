@@ -1,9 +1,6 @@
 package com.desh.powercards.deckclasses;
 
-import com.desh.powercards.CardDefinition;
-import com.desh.powercards.ModAttributes;
-import com.desh.powercards.ModRegistries;
-import com.desh.powercards.PowerCards;
+import com.desh.powercards.*;
 import com.desh.powercards.packets.ModPackets;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -22,7 +19,7 @@ public class PlayerDeckData {
 
     private ServerPlayer player;
     private final DeckInventory deckInventory;
-    private int totalBP = 3;
+    private int totalBP = Config.STARTING_BP.getAsInt();
     private boolean deckValid = true;
     private final Map<String, Integer> activeEffects = new HashMap<>();
     private final Map<ResourceLocation, AbilityState> abilityStates = new HashMap<>();
