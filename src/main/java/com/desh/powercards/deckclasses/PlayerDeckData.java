@@ -2,7 +2,6 @@ package com.desh.powercards.deckclasses;
 
 import com.desh.powercards.*;
 import com.desh.powercards.packets.ModPackets;
-import com.mojang.logging.LogUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -213,7 +212,6 @@ public class PlayerDeckData {
             List<ResourceLocation> toRemove2 = new ArrayList<>();
 
             for (AttributeModifier modifier : instance.getModifiers()) {
-                LogUtils.getLogger().debug(modifier.id().getPath() + ":" + modifier.id().getNamespace());
                 if (modifier.id().getNamespace().equals("powercards") && !modifier.id().getPath().contains("noncard")) {
                     toRemove2.add(modifier.id());
                 }

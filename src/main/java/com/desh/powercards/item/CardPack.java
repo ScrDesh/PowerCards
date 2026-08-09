@@ -19,7 +19,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class CardPack extends Item {
     public CardPack(Properties properties) {
