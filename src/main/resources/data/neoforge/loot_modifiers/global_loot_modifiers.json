@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
-    "powercards:card_loot"
+    "powercards:high_card_loot",
+    "powercards:low_card_loot"
   ]
 }
