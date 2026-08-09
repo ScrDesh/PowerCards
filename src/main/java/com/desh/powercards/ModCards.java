@@ -63,7 +63,7 @@ public class ModCards {
     ));
 
     public static final DeferredItem<Item> CARD_SHREDS = ITEMS.register("card_shreds", () -> new Item(new Item.Properties().stacksTo(64).fireResistant()));
-    public static final DeferredItem<Item> POWER_CARD = ITEMS.register("power_card", () -> new PowerCard(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> POWER_CARD = ITEMS.register("power_card", () -> new PowerCard(new Item.Properties().stacksTo(4).fireResistant().rarity(Rarity.RARE)));
 
     public static final DeferredHolder<CardDefinition, CardDefinition> STEP_IT_UP =
             registerCard("step_it_up", () -> CardDefinition

@@ -39,6 +39,7 @@ public class PlayerDeckData {
 
     public void setPlayer(ServerPlayer player) {
         this.player = player;
+        rebuildDerivedState();
     }
 
     private void syncToClient() {
@@ -97,6 +98,7 @@ public class PlayerDeckData {
     }
 
     public int getTotalBP() {
+        if (player == null) return totalBP;
         return (int) (totalBP + Math.floor(player.getAttributeValue(ModAttributes.ADDITIONAL_BP)));
     }
 

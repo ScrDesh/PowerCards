@@ -22,7 +22,7 @@ public class PowerCards {
         ModMenus.MENU_TYPES.register(modEventBus);
         ModEffects.register(modEventBus);
         ModAttributes.register(modEventBus);
-
+        ModRecipes.register(modEventBus);
         ModCreativeTab.register(modEventBus);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
