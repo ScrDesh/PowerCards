@@ -24,6 +24,7 @@
   "passive.powercards.tenacity": "Can Survive a Lethal Hit",
   "passive.powercards.spring_jump": "Charge Jump Boost by Sneaking",
   "passive.powercards.sweet_stepping": "Heal While Sprinting",
+  "passive.powercards.party_power": "Gain Strength When Nearby Other Players",
 
   "passive.powercards.immunityto.blindness": "Immunity to Blindness",
   "passive.powercards.immunityto.darkness": "Immunity to Darkness",
@@ -35,6 +36,7 @@
 
   "effect.powercards.idle_heal": "Idle Regeneration",
   "effect.powercards.idle_absorption": "Idle Absorption",
+  "effect.powercards.first_strike": "First Strike",
 
   "creativetab.powercards.cards": "PowerCards",
 
@@ -95,5 +97,8 @@
   "card.powercards.lunar": "Lunar",
   "card.powercards.tenacity": "Tenacity",
   "card.powercards.spring_jump": "Spring Jump",
-  "card.powercards.sweet_stepping": "Sweet Stepping"
+  "card.powercards.sweet_stepping": "Sweet Stepping",
+  "card.powercards.push_power": "Push Power",
+  "card.powercards.party_power": "Party Power",
+  "card.powercards.ambush": "Ambush"
 }

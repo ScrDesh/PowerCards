@@ -24,6 +24,7 @@
   "passive.powercards.tenacity": "Sobrevive un Golpe Letal",
   "passive.powercards.spring_jump": "Carga un Salto Mayor Al Agacharse",
   "passive.powercards.sweet_stepping": "TRANSLATION NEEDED",
+  "passive.powercards.party_power": "TRANSLATION NEEDED",
 
   "passive.powercards.immunityto.blindness": "Inmune a Cegera",
   "passive.powercards.immunityto.darkness": "Inmune a Oscuridad",
@@ -35,6 +36,7 @@
 
   "effect.powercards.idle_heal": "Regeneración por Descanso",
   "effect.powercards.idle_absorption": "Absorción por Descanso",
+  "effect.powercards.first_strike": "TRANSLATION NEEDED",
 
   "creativetab.powercards.cards": "PowerCards",
 
@@ -95,5 +97,8 @@
   "card.powercards.lunar": "Lunar",
   "card.powercards.tenacity": "Tenacidad",
   "card.powercards.spring_jump": "Salto de Resorte",
-  "card.powercards.sweet_stepping": "TRANSLATION NEEDED"
+  "card.powercards.sweet_stepping": "TRANSLATION NEEDED",
+  "card.powercards.push_power": "TRANSLATION NEEDED",
+  "card.powercards.party_power": "TRANSLATION NEEDED",
+  "card.powercards.ambush": "TRANSLATION NEEDED"
 }

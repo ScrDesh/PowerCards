@@ -2,6 +2,7 @@ package com.desh.powercards.deckclasses;
 
 import com.desh.powercards.*;
 import com.desh.powercards.packets.ModPackets;
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,6 +13,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.*;
 
@@ -201,12 +203,17 @@ public class PlayerDeckData {
         }
 
         Collection<AttributeInstance> currentAtts = player.getAttributes().getSyncableAttributes();
+
+        //manually add this fuckin' attribute because for some reason getsyncableattributes doesn't like it normally???
+        currentAtts.add(player.getAttribute(Attributes.ATTACK_KNOCKBACK));
+
         for (AttributeInstance instance : currentAtts) {
 
             // Collect IDs to remove (avoid modifying while referencing)
             List<ResourceLocation> toRemove2 = new ArrayList<>();
 
             for (AttributeModifier modifier : instance.getModifiers()) {
+                LogUtils.getLogger().debug(modifier.id().getPath() + ":" + modifier.id().getNamespace());
                 if (modifier.id().getNamespace().equals("powercards") && !modifier.id().getPath().contains("noncard")) {
                     toRemove2.add(modifier.id());
                 }

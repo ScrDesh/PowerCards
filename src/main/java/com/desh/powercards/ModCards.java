@@ -373,9 +373,30 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> SWEET_STEPPING =
             registerCard("sweet_stepping", () -> CardDefinition
-                    .builder("card.powercards.sweet_stepping", 0x95FF00, 1)
+                    .builder("card.powercards.sweet_stepping", 0xFFEA00, 1)
                     .passive("passive.powercards.sweet_stepping", true)
                     .attribute(Attributes.MOVEMENT_SPEED, -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                    .rarity(CardDefinition.CardRarity.UNCOMMON)
+                    .build());
+
+    public static final DeferredHolder<CardDefinition, CardDefinition> PUSH_POWER =
+            registerCard("push_power", () -> CardDefinition
+                    .builder("card.powercards.push_power", 0xFF7F00, 2)
+                    .attribute(Attributes.ATTACK_KNOCKBACK, 1, AttributeModifier.Operation.ADD_VALUE)
+                    .rarity(CardDefinition.CardRarity.COMMON)
+                    .build());
+
+    public static final DeferredHolder<CardDefinition, CardDefinition> PARTY_POWER =
+            registerCard("party_power", () -> CardDefinition
+                    .builder("card.powercards.party_power", 0x1AD9FC, 5)
+                    .passive("passive.powercards.party_power", true)
+                    .rarity(CardDefinition.CardRarity.EPIC)
+                    .build());
+
+    public static final DeferredHolder<CardDefinition, CardDefinition> AMBUSH =
+            registerCard("ambush", () -> CardDefinition
+                    .builder("card.powercards.ambush", 0x00FF94, 2)
+                    .effect(ModEffects.FIRST_STRIKE)
                     .rarity(CardDefinition.CardRarity.RARE)
                     .build());
 }
