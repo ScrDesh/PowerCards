@@ -112,14 +112,14 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> FORTIFYPLUS =
             registerCard("fortifyplus", () -> CardDefinition
-                    .builder("card.powercards.fortifyplus", 0x55FFFF, 8)
+                    .builder("card.powercards.fortifyplus", 0x55FFFF, 7)
                     .rarity(CardDefinition.CardRarity.LEGENDARY)
                     .attribute(ModAttributes.DAMAGE_TAKEN, -0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE).maxStack(3)
                     .build());
 
     public static final DeferredHolder<CardDefinition, CardDefinition> HEALTHYHEART =
             registerCard("healthyheart", () -> CardDefinition
-                    .builder("card.powercards.healthyheart", 0xFF5555, 3)
+                    .builder("card.powercards.healthyheart", 0xFF5555, 2)
                     .rarity(CardDefinition.CardRarity.COMMON)
                     .effect(ModEffects.IDLE_HEAL)
                     .build());
@@ -253,7 +253,7 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> FEEL_FINE =
             registerCard("feelfine", () -> CardDefinition
-                    .builder("card.powercards.feelfine", 0xfbc712, 2)
+                    .builder("card.powercards.feelfine", 0xfbc712, 1)
                     .attribute(ModAttributes.NEGATIVE_EFFECT_DURATION, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
                     .rarity(CardDefinition.CardRarity.COMMON)
                     .build());
@@ -299,7 +299,7 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> HOLDING =
             registerCard("holding", () -> CardDefinition
-                    .builder("card.powercards.holding", 0xb700ff, 6)
+                    .builder("card.powercards.holding", 0xb700ff, 4)
                     .passive("passive.powercards.holding", true)
                     .maxStack(1)
                     .rarity(CardDefinition.CardRarity.EPIC)
@@ -339,7 +339,7 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> EYESOPEN =
             registerCard("eyesopen", () -> CardDefinition
-                    .builder("card.powercards.eyesopen", 0xcfcfcf, 2)
+                    .builder("card.powercards.eyesopen", 0xcfcfcf, 1)
                     .passive("passive.powercards.immunityto.darkness", true)
                     .passive("passive.powercards.immunityto.blindness", true)
                     .rarity(CardDefinition.CardRarity.RARE)
