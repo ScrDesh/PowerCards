@@ -1,5 +1,6 @@
 package com.desh.powercards.item;
 
+import com.desh.powercards.Config;
 import com.desh.powercards.deckclasses.DeckAttachment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -25,7 +26,7 @@ public class PowerCard extends Item {
 
         if (level.isClientSide()) {return InteractionResultHolder.consume(stack);}
 
-        else if (player.getData(DeckAttachment.DECK_DATA).getBaseBP() >= 27) {
+        else if (player.getData(DeckAttachment.DECK_DATA).getBaseBP() >= Config.MAX_BP.get()) {
             player.displayClientMessage(Component.translatable("ui.powercards.max_bp_reached").withStyle(ChatFormatting.RED), true);
             return InteractionResultHolder.sidedSuccess(stack, false);
         }

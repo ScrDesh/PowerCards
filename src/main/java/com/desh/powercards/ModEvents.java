@@ -1,10 +1,13 @@
 package com.desh.powercards;
 
 import com.desh.powercards.deckclasses.*;
+import com.desh.powercards.effects.ModEffects;
 import com.desh.powercards.packets.DeckInvKeyPacket;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -21,12 +24,15 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -149,6 +155,15 @@ public class ModEvents {
 
     private static final List<String> EXPLOSION_TYPES = Arrays.asList("explosion", "explosion.player", "fireball", "fireworks", "witherSkull");
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onArmourChange(LivingEquipmentChangeEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && event.getEntity().getServer() != null) {
+
+            ServerTaskScheduler.scheduleIn(event.getEntity().getServer(), 1, () ->
+                    player.getData(DeckAttachment.DECK_DATA).rebuildDerivedState());
+        }
+    }
+
     @SubscribeEvent
     public static void onHeal(LivingHealEvent event) {
         float healModifier = 1.0f;
@@ -162,7 +177,27 @@ public class ModEvents {
     public static void onTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         CompoundTag data = event.getEntity().getPersistentData();
+        PlayerDeckData abilities = event.getEntity().getData(DeckAttachment.DECK_DATA);
 
+        // SWEET STEPPING
+        if (player.isSprinting() && player.isAlive() && abilities.hasEffect("passive.powercards.sweet_stepping")) {player.heal(0.02f*abilities.getEffect("passive.powercards.sweet_stepping"));}
+
+        // PARTY POWER
+        if (player instanceof ServerPlayer serverPlayer && serverPlayer.tickCount%30 == 0 && abilities.hasEffect("passive.powercards.party_power")) {
+            AABB boundingBox = player.getBoundingBox().inflate(12);
+            int inRadius = -1; //-1 because player themself should not count
+
+            for (Player nearbyPlayer : player.level().getEntitiesOfClass(Player.class, boundingBox)) {
+                inRadius++;
+            }
+
+            if (inRadius > 0) {
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 35,
+                        abilities.getEffect("passive.powercards.party_power")-1, true, true));
+            }
+        }
+
+        // CROUCH TIME
         if (player.isCrouching() && player.onGround()) {
             data.putInt("crouchTime", data.getInt("crouchTime")+1);
         }
@@ -170,9 +205,11 @@ public class ModEvents {
             data.putInt("crouchTime", 0);
         }
 
-        if (data.getInt("crouchTime") > 30 && player.getData(DeckAttachment.DECK_DATA).hasEffect("passive.powercards.spring_jump")) {
+
+        // SPRING JUMP
+        if (data.getInt("crouchTime") > 20 && player.getData(DeckAttachment.DECK_DATA).hasEffect("passive.powercards.spring_jump")) {
             int level = player.getData(DeckAttachment.DECK_DATA).getEffect("passive.powercards.spring_jump");
-            int wantlevel = (data.getInt("crouchTime")-10)/20;
+            int wantlevel = (data.getInt("crouchTime"))/20;
 
             player.addEffect(new MobEffectInstance(
                     MobEffects.JUMP,
@@ -212,7 +249,7 @@ public class ModEvents {
     // HELPER METHOD TO ENGAGE COMBAT FOR A PLAYER
     // future hana here why did you write that in all caps
     public static void combatEngaged(Player player) {
-        player.getPersistentData().putInt("combatTime", 160);
+        player.getPersistentData().putInt("combatTime", Config.COMBAT_TIME.get());
         if (player.containerMenu instanceof DeckMenu) {player.closeContainer();
         player.displayClientMessage(Component.translatable("ui.powercards.still_in_combat").withStyle(ChatFormatting.RED), true);
         player.level().playSound(
@@ -229,12 +266,30 @@ public class ModEvents {
     public static void onDamage(LivingIncomingDamageEvent event) {
         CompoundTag data = event.getEntity().getPersistentData(); // this will probably be used at some point idk
 
+        float damageModifier = 1.0f;
+
         if (event.isCanceled()) {return;}
+
+        if (event.getSource().getEntity() instanceof Player attacker
+                && attacker.hasEffect(ModEffects.FIRST_STRIKE)
+                && attacker.getPersistentData().getInt("combatTime") == 0)
+        {
+            if (event.getEntity().level() instanceof ServerLevel sLevel) {
+                sLevel.sendParticles(
+                        ParticleTypes.ENCHANTED_HIT,
+                        event.getEntity().getX(),
+                        event.getEntity().getY(),
+                        event.getEntity().getZ(),
+                        8,
+                        0.5, 2, 0.5,
+                        0.05
+                );
+            }
+            damageModifier += (float) (0.25*(attacker.getEffect(ModEffects.FIRST_STRIKE).getAmplifier()+1));
+        };
 
         if (event.getEntity() instanceof Player player) {combatEngaged(player);}
         if (event.getSource().getEntity() instanceof Player player) {combatEngaged(player);}
-
-        float damageModifier = 1.0f;
 
         // APPLY DAMAGE-TAKEN / DAMAGE-DEALT MODIFIERS
         damageModifier *= (float) event.getEntity().getAttributeValue(ModAttributes.DAMAGE_TAKEN);

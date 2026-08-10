@@ -1,0 +1,11 @@
+{
+  "type": "powercards:card_duplication",
+  "category": "misc",
+  "catalyst": {
+    "item": "powercards:card_shreds"
+  },
+  "card": {
+    "tag": "powercards:cards"
+  },
+  "result_count": 1
+}

@@ -17,7 +17,7 @@ public class CardItem extends Item {
     private final Supplier<CardDefinition> definitionSupplier;
 
     public CardItem(Supplier<CardDefinition> definitionSupplier) {
-        super(new Item.Properties().stacksTo(1).fireResistant());
+        super(new Item.Properties().stacksTo(4).fireResistant());
         this.definitionSupplier = definitionSupplier;
     }
 

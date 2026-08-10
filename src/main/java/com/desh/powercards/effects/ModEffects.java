@@ -18,6 +18,9 @@ public class ModEffects {
     public static final Holder<MobEffect> IDLE_ABSORPTION = MOB_EFFECTS.register("idle_absorption",
             () -> new EffectIdleAbsorption(MobEffectCategory.BENEFICIAL, 0xFDF55F));
 
+    public static final Holder<MobEffect> FIRST_STRIKE = MOB_EFFECTS.register("first_strike",
+            () -> new BasicEffect(MobEffectCategory.BENEFICIAL, 0x00FFFB));
+
     public static void register(IEventBus eventBus) {
         MOB_EFFECTS.register(eventBus);
     }

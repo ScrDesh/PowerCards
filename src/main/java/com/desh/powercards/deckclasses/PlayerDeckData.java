@@ -1,9 +1,6 @@
 package com.desh.powercards.deckclasses;
 
-import com.desh.powercards.CardDefinition;
-import com.desh.powercards.ModAttributes;
-import com.desh.powercards.ModRegistries;
-import com.desh.powercards.PowerCards;
+import com.desh.powercards.*;
 import com.desh.powercards.packets.ModPackets;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -15,6 +12,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.*;
 
@@ -22,7 +20,7 @@ public class PlayerDeckData {
 
     private ServerPlayer player;
     private final DeckInventory deckInventory;
-    private int totalBP = 3;
+    private int totalBP = Config.STARTING_BP.getAsInt();
     private boolean deckValid = true;
     private final Map<String, Integer> activeEffects = new HashMap<>();
     private final Map<ResourceLocation, AbilityState> abilityStates = new HashMap<>();
@@ -42,6 +40,7 @@ public class PlayerDeckData {
 
     public void setPlayer(ServerPlayer player) {
         this.player = player;
+        rebuildDerivedState();
     }
 
     private void syncToClient() {
@@ -52,7 +51,7 @@ public class PlayerDeckData {
     // Derived State Rebuild
 
     public void rebuildDerivedState() {
-        deckValid = deckInventory.getTotalEquippedCost() <= totalBP;
+        deckValid = deckInventory.getTotalEquippedCost() <= getTotalBP();
         activeEffects.clear();
 
         if (!deckValid) {
@@ -100,6 +99,7 @@ public class PlayerDeckData {
     }
 
     public int getTotalBP() {
+        if (player == null) return totalBP;
         return (int) (totalBP + Math.floor(player.getAttributeValue(ModAttributes.ADDITIONAL_BP)));
     }
 
@@ -202,13 +202,17 @@ public class PlayerDeckData {
         }
 
         Collection<AttributeInstance> currentAtts = player.getAttributes().getSyncableAttributes();
+
+        //manually add this fuckin' attribute because for some reason getsyncableattributes doesn't like it normally???
+        currentAtts.add(player.getAttribute(Attributes.ATTACK_KNOCKBACK));
+
         for (AttributeInstance instance : currentAtts) {
 
             // Collect IDs to remove (avoid modifying while referencing)
             List<ResourceLocation> toRemove2 = new ArrayList<>();
 
             for (AttributeModifier modifier : instance.getModifiers()) {
-                if (modifier.id().getNamespace().equals("powercards")) {
+                if (modifier.id().getNamespace().equals("powercards") && !modifier.id().getPath().contains("noncard")) {
                     toRemove2.add(modifier.id());
                 }
             }

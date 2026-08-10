@@ -63,7 +63,7 @@ public class ModCards {
     ));
 
     public static final DeferredItem<Item> CARD_SHREDS = ITEMS.register("card_shreds", () -> new Item(new Item.Properties().stacksTo(64).fireResistant()));
-    public static final DeferredItem<Item> POWER_CARD = ITEMS.register("power_card", () -> new PowerCard(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> POWER_CARD = ITEMS.register("power_card", () -> new PowerCard(new Item.Properties().stacksTo(4).fireResistant().rarity(Rarity.RARE)));
 
     public static final DeferredHolder<CardDefinition, CardDefinition> STEP_IT_UP =
             registerCard("step_it_up", () -> CardDefinition
@@ -112,14 +112,14 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> FORTIFYPLUS =
             registerCard("fortifyplus", () -> CardDefinition
-                    .builder("card.powercards.fortifyplus", 0x55FFFF, 8)
+                    .builder("card.powercards.fortifyplus", 0x55FFFF, 7)
                     .rarity(CardDefinition.CardRarity.LEGENDARY)
                     .attribute(ModAttributes.DAMAGE_TAKEN, -0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE).maxStack(3)
                     .build());
 
     public static final DeferredHolder<CardDefinition, CardDefinition> HEALTHYHEART =
             registerCard("healthyheart", () -> CardDefinition
-                    .builder("card.powercards.healthyheart", 0xFF5555, 3)
+                    .builder("card.powercards.healthyheart", 0xFF5555, 2)
                     .rarity(CardDefinition.CardRarity.COMMON)
                     .effect(ModEffects.IDLE_HEAL)
                     .build());
@@ -253,7 +253,7 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> FEEL_FINE =
             registerCard("feelfine", () -> CardDefinition
-                    .builder("card.powercards.feelfine", 0xfbc712, 2)
+                    .builder("card.powercards.feelfine", 0xfbc712, 1)
                     .attribute(ModAttributes.NEGATIVE_EFFECT_DURATION, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
                     .rarity(CardDefinition.CardRarity.COMMON)
                     .build());
@@ -299,7 +299,7 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> HOLDING =
             registerCard("holding", () -> CardDefinition
-                    .builder("card.powercards.holding", 0xb700ff, 6)
+                    .builder("card.powercards.holding", 0xb700ff, 4)
                     .passive("passive.powercards.holding", true)
                     .maxStack(1)
                     .rarity(CardDefinition.CardRarity.EPIC)
@@ -339,7 +339,7 @@ public class ModCards {
 
     public static final DeferredHolder<CardDefinition, CardDefinition> EYESOPEN =
             registerCard("eyesopen", () -> CardDefinition
-                    .builder("card.powercards.eyesopen", 0xcfcfcf, 2)
+                    .builder("card.powercards.eyesopen", 0xcfcfcf, 1)
                     .passive("passive.powercards.immunityto.darkness", true)
                     .passive("passive.powercards.immunityto.blindness", true)
                     .rarity(CardDefinition.CardRarity.RARE)
@@ -364,10 +364,39 @@ public class ModCards {
                     .rarity(CardDefinition.CardRarity.EPIC)
                     .build());
 
-    public static final DeferredHolder<CardDefinition, CardDefinition> GET_LOW =
+    public static final DeferredHolder<CardDefinition, CardDefinition> SPRING_JUMP =
             registerCard("spring_jump", () -> CardDefinition
                     .builder("card.powercards.spring_jump", 0x95FF00, 1)
                     .passive("passive.powercards.spring_jump", true)
+                    .rarity(CardDefinition.CardRarity.RARE)
+                    .build());
+
+    public static final DeferredHolder<CardDefinition, CardDefinition> SWEET_STEPPING =
+            registerCard("sweet_stepping", () -> CardDefinition
+                    .builder("card.powercards.sweet_stepping", 0xFFEA00, 1)
+                    .passive("passive.powercards.sweet_stepping", true)
+                    .attribute(Attributes.MOVEMENT_SPEED, -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                    .rarity(CardDefinition.CardRarity.UNCOMMON)
+                    .build());
+
+    public static final DeferredHolder<CardDefinition, CardDefinition> PUSH_POWER =
+            registerCard("push_power", () -> CardDefinition
+                    .builder("card.powercards.push_power", 0xFF7F00, 2)
+                    .attribute(Attributes.ATTACK_KNOCKBACK, 1, AttributeModifier.Operation.ADD_VALUE)
+                    .rarity(CardDefinition.CardRarity.COMMON)
+                    .build());
+
+    public static final DeferredHolder<CardDefinition, CardDefinition> PARTY_POWER =
+            registerCard("party_power", () -> CardDefinition
+                    .builder("card.powercards.party_power", 0x1AD9FC, 5)
+                    .passive("passive.powercards.party_power", true)
+                    .rarity(CardDefinition.CardRarity.EPIC)
+                    .build());
+
+    public static final DeferredHolder<CardDefinition, CardDefinition> AMBUSH =
+            registerCard("ambush", () -> CardDefinition
+                    .builder("card.powercards.ambush", 0x00FF94, 2)
+                    .effect(ModEffects.FIRST_STRIKE)
                     .rarity(CardDefinition.CardRarity.RARE)
                     .build());
 }

@@ -22,7 +22,9 @@
   "passive.powercards.cosmetic_bloom": "Te da un Aura de Flor de Cerezo",
   "passive.powercards.cosmetic_badday": "Te da una Nube de Lluvia",
   "passive.powercards.tenacity": "Sobrevive un Golpe Letal",
-  "passive.powercards.spring_jump": "Carga un Salto Mayor Al Agacharse",
+  "passive.powercards.spring_jump": "Carga un Salto Mayor al Agacharse",
+  "passive.powercards.sweet_stepping": "Te Cura al Correr",
+  "passive.powercards.party_power": "Gana Fuerza al Haber Jugadores Cerca",
 
   "passive.powercards.immunityto.blindness": "Inmune a Cegera",
   "passive.powercards.immunityto.darkness": "Inmune a Oscuridad",
@@ -34,6 +36,7 @@
 
   "effect.powercards.idle_heal": "Regeneración por Descanso",
   "effect.powercards.idle_absorption": "Absorción por Descanso",
+  "effect.powercards.first_strike": "Primer Golpe",
 
   "creativetab.powercards.cards": "PowerCards",
 
@@ -53,6 +56,8 @@
   "item.powercards.card_pack": "Pack de Cartas",
   "item.powercards.card_shreds": "Trozos de Carta",
   "item.powercards.power_card": "Carta de Poder",
+
+  "enchantment.powercards.decking": "Barajeo",
 
   "card.powercards.step_it_up": "Date Prisa",
   "card.powercards.itty_bitty": "Chiquitito",
@@ -91,5 +96,9 @@
   "card.powercards.eyesopen": "Mirada Fija",
   "card.powercards.lunar": "Lunar",
   "card.powercards.tenacity": "Tenacidad",
-  "card.powercards.spring_jump": "Salto de Resorte"
+  "card.powercards.spring_jump": "Salto de Resorte",
+  "card.powercards.sweet_stepping": "Sano Ejercicio",
+  "card.powercards.push_power": "Empuje",
+  "card.powercards.party_power": "Trabajo en Equipo",
+  "card.powercards.ambush": "Emboscada"
 }

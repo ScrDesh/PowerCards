@@ -7,6 +7,7 @@ import com.desh.powercards.packets.ModPackets;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 
 @Mod(PowerCards.MODID)
 public class PowerCards {
@@ -21,7 +22,8 @@ public class PowerCards {
         ModMenus.MENU_TYPES.register(modEventBus);
         ModEffects.register(modEventBus);
         ModAttributes.register(modEventBus);
-
+        ModRecipes.register(modEventBus);
         ModCreativeTab.register(modEventBus);
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 }
