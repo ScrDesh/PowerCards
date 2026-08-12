@@ -156,8 +156,10 @@ public class ModEvents {
     private static final List<String> EXPLOSION_TYPES = Arrays.asList("explosion", "explosion.player", "fireball", "fireworks", "witherSkull");
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onArmourChange(LivingEquipmentChangeEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && event.getEntity().getServer() != null) {
+    public static void onEquipmentChange(LivingEquipmentChangeEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player
+                && event.getEntity().getServer() != null
+                && event.getSlot().isArmor()) {
 
             ServerTaskScheduler.scheduleIn(event.getEntity().getServer(), 1, () ->
                     player.getData(DeckAttachment.DECK_DATA).rebuildDerivedState());

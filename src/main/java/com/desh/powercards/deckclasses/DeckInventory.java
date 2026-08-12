@@ -28,6 +28,11 @@ public class DeckInventory extends ItemStackHandler {
     }
 
     @Override
+    public int getSlotLimit(int slot) {
+        return 1;
+    }
+
+    @Override
     public boolean isItemValid(int slot, ItemStack stack) {
 
         if (stack.getItem() instanceof CardItem && ((CardItem) stack.getItem()).getDefinition().getMaxStack() > 30) {return true;}
