@@ -90,7 +90,7 @@ public class PlayerDeckData {
     }
 
     public void addBP() {
-        totalBP = Math.min(27, totalBP+1);
+        totalBP = Math.min(Config.MAX_BP.get(), totalBP+1);
         rebuildDerivedState();
     }
 

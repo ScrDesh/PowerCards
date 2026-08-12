@@ -131,7 +131,6 @@ public class ModCards {
                     .effect(ModEffects.IDLE_ABSORPTION)
                     .attribute(Attributes.MAX_ABSORPTION, 8, AttributeModifier.Operation.ADD_VALUE)
                     .attribute(Attributes.MAX_HEALTH, -4, AttributeModifier.Operation.ADD_VALUE)
-                    .maxStack(4)
                     .build());
 
     public static final DeferredHolder<CardDefinition, CardDefinition> RECKLESS =
