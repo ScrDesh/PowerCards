@@ -31,10 +31,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -236,14 +233,16 @@ public class ModEvents {
                 player.setHealth(0.1f);
                 player.getCooldowns().addCooldown(ModCards.getCardItem(ModCards.TENACITY), 1200);
             }
+    }
 
+    @SubscribeEvent
+    public static void onDrops(LivingDropsEvent event) {
         if (!event.isCanceled() && event.getEntity() instanceof ServerPlayer player) {
             PlayerDeckData deckdata = player.getData(DeckAttachment.DECK_DATA);
             if (deckdata.hasEffect("passive.powercards.holding")) {return;}
             for (int i = 0; i < deckdata.getDeckInventory().getSlots(); i++) {
                 ItemStack item = deckdata.getDeckInventory().extractItem(i, 1, false);
-
-                if (!item.is(Items.AIR)) {ItemEntity ientity = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), item); ientity.spawnAtLocation(item);}
+                if (!item.is(Items.AIR)) {event.getDrops().add(new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), item));}
             }
         }
     }
