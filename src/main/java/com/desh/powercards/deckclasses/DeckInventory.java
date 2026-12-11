@@ -60,6 +60,17 @@ public class DeckInventory extends ItemStackHandler {
         return count;
     }
 
+    public ArrayList<CardItem> getCardTypes() {
+        ArrayList<CardItem> allCardTypes = new ArrayList<CardItem>();
+        for (int i = 0; i < getSlots(); i++) {
+            ItemStack stack = getStackInSlot(i);
+            if (stack.getItem() instanceof CardItem cardItem) {
+                if (!allCardTypes.contains(cardItem)) {allCardTypes.add(cardItem);}
+            }
+        }
+        return allCardTypes;
+    }
+
     public boolean containsCard(Item item) {
         for (int i = 0; i < getSlots(); i++) {
             ItemStack stack = getStackInSlot(i);

@@ -2,6 +2,8 @@ package com.desh.powercards.ui;
 
 import com.desh.powercards.CardItem;
 import com.desh.powercards.ModCards;
+import com.desh.powercards.deckclasses.DeckAttachment;
+import com.desh.powercards.deckclasses.PlayerDeckData;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,10 +22,14 @@ public class CardCooldownHudLayer implements LayeredDraw.Layer {
     public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
+        ArrayList<CardItem> cardItems = ModCards.getAllCardItems();
+
+        if (player != null) {
+            PlayerDeckData deckdata = player.getData(DeckAttachment.DECK_DATA);
+            cardItems = deckdata.getDeckInventory().getCardTypes();
+        }
 
         if (player == null || mc.options.hideGui) return;
-
-        ArrayList<CardItem> cardItems = ModCards.getAllCardItems();
 
         int x = 10;
         int y = 10;
