@@ -24,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -239,7 +240,7 @@ public class ModEvents {
     public static void onDrops(LivingDropsEvent event) {
         if (!event.isCanceled() && event.getEntity() instanceof ServerPlayer player) {
             PlayerDeckData deckdata = player.getData(DeckAttachment.DECK_DATA);
-            if (deckdata.hasEffect("passive.powercards.holding")) {return;}
+            if (deckdata.hasEffect("passive.powercards.holding") || player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {return;}
             for (int i = 0; i < deckdata.getDeckInventory().getSlots(); i++) {
                 ItemStack item = deckdata.getDeckInventory().extractItem(i, 1, false);
                 if (!item.is(Items.AIR)) {event.getDrops().add(new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), item));}
