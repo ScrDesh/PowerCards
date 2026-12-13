@@ -56,7 +56,7 @@ public class PlayerDeckData {
 
         if (!deckValid) {
             abilityStates.clear();
-            syncToClient();
+            if (!player.level().isClientSide) {syncToClient();};
             applyAttributeModifiers();
             return;
         }

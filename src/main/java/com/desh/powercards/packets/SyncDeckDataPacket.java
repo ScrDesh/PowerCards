@@ -2,12 +2,13 @@ package com.desh.powercards.packets;
 
 import com.desh.powercards.PowerCards;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
-public record SyncDeckDataPacket(int totalBP, boolean deckValid)
+public record SyncDeckDataPacket(int totalBP, boolean deckValid, CompoundTag cardList)
         implements CustomPacketPayload {
 
 
@@ -18,6 +19,7 @@ public record SyncDeckDataPacket(int totalBP, boolean deckValid)
             StreamCodec.composite(
                     ByteBufCodecs.INT,     SyncDeckDataPacket::totalBP,
                     ByteBufCodecs.BOOL, SyncDeckDataPacket::deckValid,
+                    ByteBufCodecs.COMPOUND_TAG, SyncDeckDataPacket::cardList,
                     SyncDeckDataPacket::new
             );
 

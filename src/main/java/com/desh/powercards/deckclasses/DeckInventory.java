@@ -3,6 +3,7 @@ package com.desh.powercards.deckclasses;
 import com.desh.powercards.CardDefinition;
 import com.desh.powercards.CardItem;
 import com.desh.powercards.ModRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -60,15 +61,16 @@ public class DeckInventory extends ItemStackHandler {
         return count;
     }
 
-    public ArrayList<CardItem> getCardTypes() {
-        ArrayList<CardItem> allCardTypes = new ArrayList<CardItem>();
+    public CompoundTag getCardTypesForStream() {
+        CompoundTag dataToSend = new CompoundTag();
         for (int i = 0; i < getSlots(); i++) {
             ItemStack stack = getStackInSlot(i);
             if (stack.getItem() instanceof CardItem cardItem) {
-                if (!allCardTypes.contains(cardItem)) {allCardTypes.add(cardItem);}
+                if (!dataToSend.contains(cardItem.getDescriptionId())) {dataToSend.putInt(cardItem.getDescriptionId(), 1);}
+                else {dataToSend.putInt(cardItem.getDescriptionId(), dataToSend.getInt(cardItem.getDescriptionId())+1);}
             }
         }
-        return allCardTypes;
+        return dataToSend;
     }
 
     public boolean containsCard(Item item) {
