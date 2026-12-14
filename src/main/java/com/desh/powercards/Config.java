@@ -20,6 +20,14 @@ public class Config {
             .comment("The time (in ticks) that you are considered 'in combat' from the last time you dealt/recieved damage")
             .defineInRange("combat_time", 160, 0, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.IntValue MAX_STACK_SIZE = BUILDER
+            .comment("""
+                    Global Maximum Stack limit.
+                    While some cards have predefined maximum stacks, many will just use this value.
+                    30 is essentially infinite and will not display on cards since there is only 30 card slots in a deck.
+                    """)
+            .defineInRange("max_stack_size", 5, 1, 30);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

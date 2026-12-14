@@ -52,7 +52,7 @@ public class CardItem extends Item {
                 Component.literal(" " + def.getBpCost() + " " + "◆".repeat(def.getBpCost()))
                         .withStyle(ChatFormatting.GREEN)
         ));
-        if (def.getMaxStack() < 100) {lines.add(Component.translatable("ui.powercards.maxstack").append(" " + def.getMaxStack()).withStyle(ChatFormatting.GRAY));}
+        if (def.getMaxStack() < 30) {lines.add(Component.translatable("ui.powercards.maxstack").append(" " + def.getMaxStack()).withStyle(ChatFormatting.GRAY));}
         lines.add(Component.empty());
         lines.add(Component.translatable("ui.powercards.whenindeck").withStyle(ChatFormatting.GRAY));
 

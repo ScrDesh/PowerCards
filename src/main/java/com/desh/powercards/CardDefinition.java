@@ -66,7 +66,7 @@ public class CardDefinition {
     public String getDisplayName()              { return displayName; }
     public Integer getColour()                  { return colour; }
     public int getBpCost()                      { return bpCost; }
-    public int getMaxStack()                    { return maxStack; }
+    public int getMaxStack()                    { return Math.min(maxStack, Config.MAX_STACK_SIZE.getAsInt()); }
     public CardRarity getRarity()               { return rarity; }
     public List<AttributeEntry> getAttributeLines() { return attributeLines; }
     public List<PassiveEntry> getCustomLines()  { return customLines; }
