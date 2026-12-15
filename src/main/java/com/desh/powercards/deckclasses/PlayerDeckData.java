@@ -23,15 +23,6 @@ public class PlayerDeckData {
     private int totalBP = Config.STARTING_BP.getAsInt();
     private boolean deckValid = true;
     private final Map<String, Integer> activeEffects = new HashMap<>();
-    private final Map<ResourceLocation, AbilityState> abilityStates = new HashMap<>();
-
-    public record AbilityState(long cooldownEndTick) {
-        public static final AbilityState READY = new AbilityState(0);
-
-        public boolean isReady(long currentTick) {
-            return currentTick >= cooldownEndTick;
-        }
-    }
 
     public PlayerDeckData() {
         deckInventory = new DeckInventory();
@@ -55,7 +46,6 @@ public class PlayerDeckData {
         activeEffects.clear();
 
         if (!deckValid) {
-            abilityStates.clear();
             if (!player.level().isClientSide) {syncToClient();};
             applyAttributeModifiers();
             return;
@@ -65,12 +55,6 @@ public class PlayerDeckData {
             for (CardDefinition.PassiveEntry passive : def.getCustomLines()) {
                 activeEffects.merge(passive.effectKey(), 1, Integer::sum);
             }
-        }
-
-        List<ResourceLocation> equippedAbilities = deckInventory.getEquippedAbilities();
-        abilityStates.keySet().retainAll(equippedAbilities);
-        for (ResourceLocation id : equippedAbilities) {
-            abilityStates.putIfAbsent(id, AbilityState.READY);
         }
 
         applyAttributeModifiers();
@@ -115,14 +99,6 @@ public class PlayerDeckData {
 
     public boolean hasEffect(String key) {
         return activeEffects.containsKey(key);
-    }
-
-    public AbilityState getAbilityState(ResourceLocation cardId) {
-        return abilityStates.getOrDefault(cardId, AbilityState.READY);
-    }
-
-    public void setAbilityState(ResourceLocation cardId, AbilityState state) {
-        if (abilityStates.containsKey(cardId)) abilityStates.put(cardId, state);
     }
 
     public DeckInventory getDeckInventory() {

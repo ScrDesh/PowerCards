@@ -1,6 +1,8 @@
 package com.desh.powercards;
 
+import com.desh.powercards.abilities.Ability;
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -53,9 +55,13 @@ public class CardItem extends Item {
                         .withStyle(ChatFormatting.GREEN)
         ));
         if (def.getMaxStack() < 30) {lines.add(Component.translatable("ui.powercards.maxstack").append(" " + def.getMaxStack()).withStyle(ChatFormatting.GRAY));}
-        lines.add(Component.empty());
-        lines.add(Component.translatable("ui.powercards.whenindeck").withStyle(ChatFormatting.GRAY));
 
+        if (!(def.getAttributeLines().isEmpty() || def.getEffectLines().isEmpty() || def.getCustomLines().isEmpty())) {
+            lines.add(Component.empty());
+            lines.add(Component.translatable("ui.powercards.whenindeck").withStyle(ChatFormatting.GRAY));
+        }
+
+        if (!def.getAttributeLines().isEmpty()) {
         for (CardDefinition.AttributeEntry entry : def.getAttributeLines()) {
             String opSymbol = (entry.value() >= 0) ? "+" : "";
             ChatFormatting col;
@@ -72,15 +78,17 @@ public class CardItem extends Item {
             valueStr = valueStr.replace(".0", "");
             lines.add(Component.literal(valueStr + " ").append(Component.translatable(entry.attribute().value().getDescriptionId()))
                     .withStyle(col));
-        }
+        }}
 
+        if (!def.getEffectLines().isEmpty()) {
         for (CardDefinition.EffectEntry effect : def.getEffectLines()) {
             ChatFormatting col = effect.entry().value().isBeneficial() ? ChatFormatting.BLUE : ChatFormatting.RED;
             lines.add(Component.literal("+").append(
                     Component.translatable("ui.powercards.permanenteffect")).append(" ")
                             .append(Component.translatable(effect.entry().value().getDescriptionId())).withStyle(col));
-        }
+        }}
 
+        if (!def.getCustomLines().isEmpty()) {
         for (CardDefinition.PassiveEntry passive : def.getCustomLines()) {
 
             String stringToProcess = passive.effectKey();
@@ -92,14 +100,26 @@ public class CardItem extends Item {
             Component finalMsg = Component.literal(symbol).append(Component.translatable(passive.effectKey())).withStyle(col);
 
             lines.add(finalMsg);
-        }
+        }}
 
-        if (def.isAbility()) {
-            lines.add(Component.literal("Ability: " + def.getAbilityLine().effectKey())
-                    .withStyle(ChatFormatting.LIGHT_PURPLE));
-            lines.add(Component.literal("Cooldown: "
-                            + def.getAbilityLine().cooldownTicks() / 20 + "s")
-                    .withStyle(ChatFormatting.GRAY));
+        if (def.isAbilityCard()) {
+            lines.add(Component.literal(""));
+            //lines.add(Component.translatable("ui.powercards.ability").withStyle(ChatFormatting.GRAY));
+            for (Ability i : def.getAbilities()) {
+
+                lines.add(
+                        Component.translatable("ui.powercards.ability").withStyle(ChatFormatting.GRAY).append(" ").append(
+                                Component.translatable(i.getKey())
+                                .withStyle(ChatFormatting.LIGHT_PURPLE)).append(
+                                        Component.literal(" (" + def.getCooldownTicks()/20 + "s)").withStyle(ChatFormatting.GRAY)
+                        )
+                );
+
+                lines.add(
+                        Component.translatable(i.getKey()+".description")
+                                .withStyle(ChatFormatting.DARK_GRAY)
+                );
+            }
         }
 
 

@@ -31,6 +31,9 @@
 
   "passive.powercards.cannotusemace": "Cannot use Maces",
 
+  "ability.powercards.spacewalk": "Spacewalk",
+  "ability.powercards.spacewalk.description": "On activation, levitate for a few moments",
+
   "description.powercards.onrightclick": "On Right Click:",
   "description.powercards.useforbp": "+1 Max BP Permanently",
 
@@ -52,6 +55,8 @@
   "ui.powercards.max_bp_reached": "Already at Max BP!",
   "ui.powercards.plus1bp": "+1 Build Points",
   "ui.powercards.chargelevel": "Charge Level",
+  "ui.powercards.ability": "Activated Ability:",
+  "ui.powercards.cooldown": "Cooldown:",
 
   "item.powercards.card_pack": "Pack of Cards",
   "item.powercards.card_shreds": "Shreds of Card",

@@ -108,7 +108,7 @@ public class DeckInventory extends ItemStackHandler {
             ItemStack stack = getStackInSlot(i);
             if (stack.getItem() instanceof CardItem cardItem) {
                 CardDefinition def = cardItem.getDefinition();
-                if (def.isAbility()) {
+                if (def.isAbilityCard()) {
                     result.add(ModRegistries.CARDS.getKey(def));
                 }
             }

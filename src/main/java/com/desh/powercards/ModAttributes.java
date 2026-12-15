@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@EventBusSubscriber(modid = PowerCards.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = PowerCards.MODID)
 public class ModAttributes {
     public static void register(IEventBus eventBus) {
         ATTRIBUTES.register(eventBus);

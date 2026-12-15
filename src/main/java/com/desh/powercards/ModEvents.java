@@ -41,7 +41,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-@EventBusSubscriber(modid = PowerCards.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = PowerCards.MODID)
 public class ModEvents {
 
     @SubscribeEvent
@@ -122,7 +122,7 @@ public class ModEvents {
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
-        while (ClientModEvents.MY_KEY.consumeClick()) {
+        while (ClientModEvents.OPEN_DECK.consumeClick()) {
             PacketDistributor.sendToServer(new DeckInvKeyPacket());
         }
     }

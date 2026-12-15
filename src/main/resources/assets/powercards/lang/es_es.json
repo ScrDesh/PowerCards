@@ -52,6 +52,8 @@
   "ui.powercards.max_bp_reached": "PC Máximos ya Alcanzados!",
   "ui.powercards.plus1bp": "+1 Punto de Construcción",
   "ui.powercards.chargelevel": "Nivel de Carga",
+  "ui.powercards.ability": "// TRANSLATION NEEDED //",
+  "ui.powercards.cooldown": "// TRANSLATION NEEDED //",
 
   "item.powercards.card_pack": "Pack de Cartas",
   "item.powercards.card_shreds": "Trozos de Carta",

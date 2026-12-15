@@ -1,5 +1,6 @@
 package com.desh.powercards;
 
+import com.desh.powercards.abilities.ModAbilities;
 import com.desh.powercards.effects.ModEffects;
 import com.desh.powercards.item.CardPack;
 import com.desh.powercards.item.PowerCard;

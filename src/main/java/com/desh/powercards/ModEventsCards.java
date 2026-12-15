@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.Map;
 
-@EventBusSubscriber(modid = PowerCards.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = PowerCards.MODID)
 public class ModEventsCards {
 
     // TARGET MANEGEMENT EVENTS

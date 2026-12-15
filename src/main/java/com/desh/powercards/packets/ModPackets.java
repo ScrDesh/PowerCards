@@ -3,7 +3,6 @@ package com.desh.powercards.packets;
 import com.desh.powercards.deckclasses.DeckAttachment;
 import com.desh.powercards.deckclasses.DeckMenu;
 import com.desh.powercards.deckclasses.PlayerDeckData;
-import com.mojang.logging.LogUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;

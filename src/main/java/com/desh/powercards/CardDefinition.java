@@ -1,5 +1,6 @@
 package com.desh.powercards;
 
+import com.desh.powercards.abilities.Ability;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -22,8 +23,8 @@ public class CardDefinition {
     private final List<AttributeEntry> attributeLines;
     private final List<PassiveEntry> customLines;
     private final List<EffectEntry> effectLines;
-    @Nullable
-    private final AbilityEntry abilityLine;   // null if card has no ability
+    private final List<Ability> abilities;
+    private final int cooldownTicks;
 
     // Nested types for the three line kinds
 
@@ -42,11 +43,6 @@ public class CardDefinition {
             boolean positive
     ) {}
 
-    public record AbilityEntry(
-            String effectKey,    // i lowk have no idea how im gonna make this work but fuck it !
-            int cooldownTicks
-    ) {}
-
     public enum CardRarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 
     // Private constructor, use the Builder
@@ -58,22 +54,24 @@ public class CardDefinition {
         this.rarity         = builder.rarity;
         this.attributeLines = List.copyOf(builder.attributeLines);
         this.customLines    = List.copyOf(builder.customLines);
-        this.abilityLine    = builder.abilityLine;
+        this.abilities = builder.abilities;
         this.effectLines    = List.copyOf(builder.effectLines);
+        this.cooldownTicks = builder.cooldownTicks;
     }
 
     // Getters
-    public String getDisplayName()              { return displayName; }
-    public Integer getColour()                  { return colour; }
-    public int getBpCost()                      { return bpCost; }
-    public int getMaxStack()                    { return Math.min(maxStack, Config.MAX_STACK_SIZE.getAsInt()); }
-    public CardRarity getRarity()               { return rarity; }
+    public String getDisplayName()                  { return displayName; }
+    public Integer getColour()                      { return colour; }
+    public int getBpCost()                          { return bpCost; }
+    public int getMaxStack()                        { return Math.min(maxStack, Config.MAX_STACK_SIZE.getAsInt()); }
+    public CardRarity getRarity()                   { return rarity; }
     public List<AttributeEntry> getAttributeLines() { return attributeLines; }
-    public List<PassiveEntry> getCustomLines()  { return customLines; }
-    public List<EffectEntry> getEffectLines()   { return effectLines; }
-    public boolean isAbility()                  { return abilityLine != null; }
-    @Nullable
-    public AbilityEntry getAbilityLine()        { return abilityLine; }
+    public List<PassiveEntry> getCustomLines()      { return customLines; }
+    public List<EffectEntry> getEffectLines()       { return effectLines; }
+    public List<Ability> getAbilities()             { return abilities; }
+    public int getCooldownTicks()                   { return cooldownTicks; }
+
+    public boolean isAbilityCard()                  { return !(getAbilities() == null || getAbilities().isEmpty()); }
 
     // Builder
     public static Builder builder(String displayName, Integer colour, int bpCost) {
@@ -89,7 +87,8 @@ public class CardDefinition {
         private final List<AttributeEntry> attributeLines = new ArrayList<>();
         private final List<EffectEntry> effectLines = new ArrayList<>();
         private final List<PassiveEntry> customLines = new ArrayList<>();
-        @Nullable private AbilityEntry abilityLine = null;
+        private final List<Ability> abilities = new ArrayList<>();
+        private int cooldownTicks = 0;
 
         private Builder(String displayName, Integer colour, int bpCost) {
             this.displayName = displayName;
@@ -122,8 +121,13 @@ public class CardDefinition {
             return this;
         }
 
-        public Builder ability(String key, int cooldownTicks) {
-            this.abilityLine = new AbilityEntry(key, cooldownTicks);
+        public Builder ability(Ability ability) {
+            this.abilities.add(ability);
+            return this;
+        }
+
+        public Builder cooldownTicks(int ticks) {
+            this.cooldownTicks = ticks;
             return this;
         }
 
